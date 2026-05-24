@@ -1,0 +1,60 @@
+# Thredbo Real Estate Data
+
+Python notebooks and headless scrapers for collecting property and land listings in **Thredbo, NSW 2625**.
+
+## What's inside
+
+- `src/scrapers/` — BeautifulSoup + Playwright scrapers for local agencies
+- `notebooks/` — Jupyter notebooks for exploration and analysis
+- `data/` — Parquet flat files (gitignored, created at runtime)
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+playwright install chromium
+```
+
+## Usage
+
+Run scrapers:
+
+```bash
+python -c "
+from src.scrapers import ThredboAgencyScraper
+scraper = ThredboAgencyScraper()
+df = scraper.scrape()
+scraper.save_to_parquet(df, 'thredbo_listings.parquet')
+print(df.head())
+"
+```
+
+Open notebooks:
+
+```bash
+jupyter notebook notebooks/
+```
+
+## Data schema
+
+| Column      | Type   | Description                          |
+|-------------|--------|--------------------------------------|
+| source      | str    | Agency or portal name                |
+| title       | str    | Property title / address             |
+| price_text  | str    | Raw price string (e.g. "$1,200,000") |
+| bedrooms    | int    | Bedroom count (if available)         |
+| bathrooms   | int    | Bathroom count (if available)        |
+| url         | str    | Link to listing                      |
+| scraped_at  | str    | ISO timestamp of scrape              |
+
+## Ethical scraping
+
+- Respect `robots.txt`
+- Keep `delay >= 1.0` seconds between requests
+- Do not hammer servers — run scrapers sparingly
+
+## Sources
+
+- [thredbo.com.au/real-estate](https://www.thredbo.com.au/real-estate/)
+- Ray White Jindabyne
+- LJ Hooker Jindabyne
