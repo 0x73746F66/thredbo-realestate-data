@@ -10,11 +10,11 @@ Python notebooks and headless scrapers for collecting property and land listings
 
 ## Setup
 
-Uses [`uv`](https://docs.astral.sh/uv/) for dependency and environment management.
+Uses [`uv`](https://docs.astral.sh/uv/) for dependency and environment management, and [`just`](https://github.com/casey/just) for task running.
 
 ```bash
 uv sync
-uv run playwright install chromium
+just install-browsers
 ```
 
 Or install in your own venv:
@@ -29,19 +29,22 @@ playwright install chromium
 Run scrapers:
 
 ```bash
-python -c "
-from src.scrapers import ThredboAgencyScraper
-scraper = ThredboAgencyScraper()
-df = scraper.scrape()
-scraper.save_to_parquet(df, 'thredbo_listings.parquet')
-print(df.head())
-"
+just scrape
 ```
 
 Open notebooks:
 
 ```bash
-jupyter notebook notebooks/
+just notebook
+```
+
+Other tasks:
+
+```bash
+just fmt      # format with ruff
+just lint     # lint with ruff
+just test     # run pytest
+just clean    # remove generated artifacts
 ```
 
 ## Data schema
