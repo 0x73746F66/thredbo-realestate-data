@@ -10,8 +10,17 @@ Python notebooks and headless scrapers for collecting property and land listings
 
 ## Setup
 
+Uses [`uv`](https://docs.astral.sh/uv/) for dependency and environment management.
+
 ```bash
-pip install -r requirements.txt
+uv sync
+uv run playwright install chromium
+```
+
+Or install in your own venv:
+
+```bash
+uv pip install -e .
 playwright install chromium
 ```
 

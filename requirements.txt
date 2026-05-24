@@ -1,8 +1,0 @@
-beautifulsoup4>=4.12
-requests>=2.31
-playwright>=1.40
-pandas>=2.1
-pyarrow>=14.0
-jupyter>=1.0
-python-dotenv>=1.0
-lxml>=4.9
